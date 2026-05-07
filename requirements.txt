@@ -1,0 +1,13 @@
+streamlit
+langchain
+langchain-community
+langchain-openai
+chromadb
+python-dotenv
+openpyxl
+pandas
+beautifulsoup4
+lxml
+GitPython
+pypdf
+tiktoken

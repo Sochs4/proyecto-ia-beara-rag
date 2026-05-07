@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram name="Página-1" id="Wx8j1Dmt1RhCXOG45JIC">
+    <!-- Diagrama de Arquitectura Beara -->
+
+    <!-- Componentes principales:
+      Usuario
+      Interfaz Streamlit
+      Motor RAG Beara
+      ChromaDB Vector Store
+      Ollama / Llama 3
+      Repositorio Git / Código Fuente
+      Diccionario de Datos Excel
+      Documentación Técnica PDF / Markdown
+      Diagramas Draw.io / Mermaid
+      Archivos de Infraestructura Docker
+      Respuesta con Fuentes
+    -->
+
+    <!-- Flujo:
+      Usuario -> Interfaz Streamlit -> Motor RAG Beara
+      Motor RAG Beara -> ChromaDB Vector Store
+      Motor RAG Beara -> Ollama / Llama 3
+      ChromaDB -> Repositorio Git / Código Fuente
+      ChromaDB -> Diccionario de Datos Excel
+      ChromaDB -> Documentación Técnica PDF / Markdown
+      ChromaDB -> Diagramas Draw.io / Mermaid
+      ChromaDB -> Archivos de Infraestructura Docker
+      Ollama / Llama 3 -> Motor RAG Beara
+      Motor RAG Beara -> Respuesta con Fuentes -> Interfaz Streamlit
+    -->
+  </diagram>
+</mxfile>

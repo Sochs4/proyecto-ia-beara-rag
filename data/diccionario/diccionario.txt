@@ -1,0 +1,7 @@
+Tabla: Empleados
+Campo: EmpleadoId
+Descripción: Identificador único del empleado
+
+Tabla: Pagos
+Campo: EmpleadoId
+Descripción: Relaciona pagos con empleados
