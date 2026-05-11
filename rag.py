@@ -11,7 +11,7 @@ def create_chain():
         embedding_function=embeddings
     )
 
-    retriever = db.as_retriever(search_kwargs={"k": 5})
+    retriever = db.as_retriever(search_kwargs={"k": 4})
 
     llm = ChatOllama(model="llama3.2:3b")
 

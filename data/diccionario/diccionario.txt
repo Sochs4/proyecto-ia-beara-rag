@@ -1,7 +1,215 @@
 Tabla: Empleados
 Campo: EmpleadoId
-Descripción: Identificador único del empleado
+Descripción: Identificador único del empleado dentro del sistema de recursos humanos.
+
+Tabla: Empleados
+Campo: Nombre
+Descripción: Nombre del empleado registrado en la empresa.
+
+Tabla: Empleados
+Campo: Apellido
+Descripción: Apellido del empleado.
+
+Tabla: Empleados
+Campo: DPI
+Descripción: Documento Personal de Identificación del empleado en Guatemala.
+
+Tabla: Empleados
+Campo: Telefono
+Descripción: Número telefónico de contacto del empleado.
+
+Tabla: Empleados
+Campo: Direccion
+Descripción: Dirección de residencia del empleado.
+
+Tabla: Empleados
+Campo: FechaNacimiento
+Descripción: Fecha de nacimiento del empleado.
+
+Tabla: Empleados
+Campo: FechaContratacion
+Descripción: Fecha en la que el empleado fue contratado.
+
+Tabla: Empleados
+Campo: SalarioBase
+Descripción: Salario mensual base asignado al empleado.
+
+Tabla: Empleados
+Campo: Estado
+Descripción: Estado actual del empleado dentro de la empresa. Puede ser Activo o Inactivo.
+
+Tabla: Empleados
+Campo: PuestoId
+Descripción: Relaciona al empleado con el puesto que desempeña.
+
+Tabla: Empleados
+Campo: DepartamentoId
+Descripción: Relaciona al empleado con un departamento específico.
+
+Tabla: Puestos
+Campo: PuestoId
+Descripción: Identificador único del puesto de trabajo.
+
+Tabla: Puestos
+Campo: NombrePuesto
+Descripción: Nombre del puesto laboral.
+
+Tabla: Puestos
+Campo: Descripcion
+Descripción: Explicación de las responsabilidades del puesto.
+
+Tabla: Departamentos
+Campo: DepartamentoId
+Descripción: Identificador único del departamento.
+
+Tabla: Departamentos
+Campo: NombreDepartamento
+Descripción: Nombre del departamento dentro de la empresa.
+
+Tabla: Pagos
+Campo: PagoId
+Descripción: Identificador único del pago realizado.
 
 Tabla: Pagos
 Campo: EmpleadoId
-Descripción: Relaciona pagos con empleados
+Descripción: Relaciona pagos con empleados.
+
+Tabla: Pagos
+Campo: FechaPago
+Descripción: Fecha en la que se realizó el pago.
+
+Tabla: Pagos
+Campo: TipoPago
+Descripción: Tipo de pago realizado. Puede ser mensual, semanal o quincenal.
+
+Tabla: Pagos
+Campo: SalarioBase
+Descripción: Salario base usado para calcular el pago.
+
+Tabla: Pagos
+Campo: HorasExtras
+Descripción: Cantidad de horas extras trabajadas por el empleado.
+
+Tabla: Pagos
+Campo: MontoHorasExtras
+Descripción: Pago adicional calculado por horas extras.
+
+Tabla: Pagos
+Campo: IGSS
+Descripción: Descuento aplicado por seguro social en Guatemala.
+
+Tabla: Pagos
+Campo: ISR
+Descripción: Impuesto Sobre la Renta descontado al empleado.
+
+Tabla: Pagos
+Campo: Bonificacion
+Descripción: Bonificación incentivo agregada al salario.
+
+Tabla: Pagos
+Campo: Aguinaldo
+Descripción: Pago extra correspondiente al aguinaldo anual.
+
+Tabla: Pagos
+Campo: Bono14
+Descripción: Pago extra correspondiente al Bono 14.
+
+Tabla: Pagos
+Campo: TotalPago
+Descripción: Monto total pagado al empleado después de descuentos y bonificaciones.
+
+Tabla: Usuarios
+Campo: UsuarioId
+Descripción: Identificador único del usuario del sistema.
+
+Tabla: Usuarios
+Campo: Username
+Descripción: Nombre de usuario utilizado para iniciar sesión.
+
+Tabla: Usuarios
+Campo: PasswordHash
+Descripción: Contraseña cifrada del usuario.
+
+Tabla: Usuarios
+Campo: Rol
+Descripción: Rol asignado dentro del sistema. Ejemplo: Admin o Empleado.
+
+Tabla: Usuarios
+Campo: EmpleadoId
+Descripción: Relaciona el usuario con un empleado específico.
+
+Tabla: Vacaciones
+Campo: VacacionId
+Descripción: Identificador único de la solicitud de vacaciones.
+
+Tabla: Vacaciones
+Campo: EmpleadoId
+Descripción: Relaciona la solicitud con un empleado.
+
+Tabla: Vacaciones
+Campo: FechaInicio
+Descripción: Fecha de inicio de vacaciones.
+
+Tabla: Vacaciones
+Campo: FechaFin
+Descripción: Fecha final de vacaciones.
+
+Tabla: Vacaciones
+Campo: DiasTomados
+Descripción: Cantidad de días de vacaciones utilizados.
+
+Tabla: Vacaciones
+Campo: Estado
+Descripción: Estado de aprobación de vacaciones. Puede ser Pendiente, Aprobada o Rechazada.
+
+Tabla: Asistencias
+Campo: AsistenciaId
+Descripción: Identificador único de asistencia.
+
+Tabla: Asistencias
+Campo: EmpleadoId
+Descripción: Relaciona la asistencia con un empleado.
+
+Tabla: Asistencias
+Campo: Fecha
+Descripción: Fecha de asistencia registrada.
+
+Tabla: Asistencias
+Campo: HoraEntrada
+Descripción: Hora de entrada del empleado.
+
+Tabla: Asistencias
+Campo: HoraSalida
+Descripción: Hora de salida del empleado.
+
+Tabla: Asistencias
+Campo: Estado
+Descripción: Estado de asistencia. Puede ser Presente, Ausente o Tardanza.
+
+Tabla: Nominas
+Campo: NominaId
+Descripción: Identificador único de la nómina.
+
+Tabla: Nominas
+Campo: EmpleadoId
+Descripción: Relaciona la nómina con el empleado.
+
+Tabla: Nominas
+Campo: Mes
+Descripción: Mes correspondiente a la nómina.
+
+Tabla: Nominas
+Campo: Año
+Descripción: Año correspondiente a la nómina.
+
+Tabla: Nominas
+Campo: TotalDevengado
+Descripción: Total ganado antes de descuentos.
+
+Tabla: Nominas
+Campo: TotalDescuentos
+Descripción: Total de descuentos aplicados.
+
+Tabla: Nominas
+Campo: LiquidoRecibir
+Descripción: Total neto que recibe el empleado.

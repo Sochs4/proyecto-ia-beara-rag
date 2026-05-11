@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.env
+venv/
+.venv/
+chroma/
+chroma_db/
+db/
+vectorstore/
+*.sqlite3
+*.db
+.DS_Store

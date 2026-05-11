@@ -11,5 +11,6 @@ D --> G[Codigo Fuente .cs]
 D --> H[Diagramas Draw.io]
 C --> I[Ollama - Llama 3]
 I --> C
-C --> J[Respuesta Inteligente]
-J --> B
+C --> J[Respuesta I nteligente]
+J --> B 
+```

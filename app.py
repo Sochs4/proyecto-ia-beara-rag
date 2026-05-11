@@ -1,81 +1,134 @@
 import streamlit as st
 import time
 from rag import create_chain
+from streamlit_chat import message
+
+# =========================
+# CONFIG
+# =========================
 
 st.set_page_config(
     page_title="Beara",
     page_icon="🐻",
-    layout="centered"
+    layout="wide"
 )
+
+# =========================
+# CSS
+# =========================
 
 st.markdown("""
 <style>
-.main {
-    background-color: #f7f3ee;
+
+#MainMenu {visibility: hidden;}
+footer {visibility: hidden;}
+header {visibility: hidden;}
+
+.stApp {
+    background:
+    linear-gradient(
+        180deg,
+        #003f88 0px,
+        #005bbb 75px,
+        #eef7ff 76px,
+        #ffffff 100%
+    );
 }
 
 .block-container {
-    padding-top: 2rem;
-    max-width: 950px;
+    padding-top: 1.2rem;
+    max-width: 1450px;
 }
 
+/* HEADER */
+
 .header-card {
-    background: white;
-    padding: 25px;
-    border-radius: 25px;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    background: linear-gradient(135deg, #ffffff, #eef8ff);
+    padding: 24px 32px;
+    border-radius: 28px;
+    box-shadow: 0 10px 35px rgba(0,65,140,0.18);
+    border: 2px solid #cde9ff;
     margin-bottom: 25px;
 }
 
 .title {
-    font-size: 50px;
-    font-weight: 800;
-    color: #3b2416;
-    margin-bottom: 0;
+    font-size: 60px;
+    font-weight: 900;
+    color: #003f88;
+    margin: 0;
+    line-height: 1;
 }
 
 .subtitle {
-    font-size: 17px;
-    color: #7a6a5f;
+    font-size: 22px;
+    color: #005bbb;
+    margin-top: 8px;
 }
 
-.chat-card {
-    background: white;
-    padding: 25px;
-    border-radius: 25px;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+/* CHAT */
+
+.chat-container {
+    background: linear-gradient(180deg, #ffffff, #f8fcff);
+    border-radius: 28px;
+    padding: 28px;
+    border: 2px solid #d9efff;
+    box-shadow: 0 10px 35px rgba(0,65,140,0.10);
+    min-height: 450px;
 }
+
+/* INPUT */
+
+.stChatInput textarea {
+    border: 2px solid #0077e6 !important;
+    border-radius: 20px !important;
+    background: #f8fcff !important;
+}
+
+/* BOTON */
 
 .stButton button {
-    background-color: #5b341f;
+    background: linear-gradient(135deg, #005bbb, #003f88);
     color: white;
-    border-radius: 12px;
-    padding: 10px 25px;
+    border-radius: 16px;
     border: none;
     font-weight: bold;
+    padding: 12px 24px;
 }
 
 .stButton button:hover {
-    background-color: #7a472b;
+    background: linear-gradient(135deg, #0077e6, #004ca8);
     color: white;
 }
+
 </style>
 """, unsafe_allow_html=True)
+
+# =========================
+# IA
+# =========================
 
 retriever, llm = create_chain()
 
 if "historial" not in st.session_state:
     st.session_state.historial = []
 
+# =========================
+# HEADER
+# =========================
+
 st.markdown('<div class="header-card">', unsafe_allow_html=True)
 
-col1, col2 = st.columns([1, 4])
+col_logo, col_texto = st.columns([1, 7])
 
-with col1:
-    st.image("assets/beara_logo.png", width=130)
+with col_logo:
+    st.image("assets/beara_logo.jpeg", width=180)
 
-with col2:
-    st.markdown('<p class="title">Beara</p>', unsafe_allow_html=True)
+with col_texto:
+    st.markdown(
+        '<p class="title">Beara</p>',
+        unsafe_allow_html=True
+    )
+
     st.markdown(
         '<p class="subtitle">Sistema Inteligente de Trazabilidad de Software</p>',
         unsafe_allow_html=True
@@ -83,78 +136,107 @@ with col2:
 
 st.markdown('</div>', unsafe_allow_html=True)
 
-st.markdown('<div class="chat-card">', unsafe_allow_html=True)
+# =========================
+# CHAT
+# =========================
 
-st.subheader("Consulta técnica")
+st.markdown('<div class="chat-container">', unsafe_allow_html=True)
 
-query = st.text_input(
-    "Escribe tu pregunta:",
-    placeholder="Ejemplo: ¿En qué tablas aparece EmpleadoId?"
+for i, chat in enumerate(st.session_state.historial):
+
+    message(
+        chat["pregunta"],
+        is_user=True,
+        key=f"user_{i}"
+    )
+
+    message(
+        chat["respuesta"],
+        key=f"bot_{i}"
+    )
+
+query = st.chat_input(
+    "Pregúntale a Beara..."
 )
 
-boton = st.button("Preguntar")
+# =========================
+# RESPUESTA
+# =========================
 
-if st.button("Limpiar conversación"):
-    st.session_state.historial = []
-    st.success("Conversación limpiada.")
+if query:
 
-if boton and query:
     inicio = time.time()
 
-    with st.spinner("Analizando documentos y generando respuesta..."):
-        docs = retriever.invoke(query)
+    with st.spinner("Beara está pensando..."):
 
-        docs = sorted(
-    docs,
-    key=lambda x:
-        0 if "arquitectura" in x.metadata.get("source", "").lower()
-        else 1 if x.metadata.get("tipo") == "excel"
-        else 2
-)
+        # SOLO 4 documentos = MÁS RÁPIDO
+        docs = retriever.invoke(query)[:4]
+
+        # CONTEXTO MÁS PEQUEÑO
         context = "\n\n".join([
-            
-                f"FUENTE: {doc.metadata.get('source', 'sin fuente')}\n{doc.page_content}"
-                for doc in docs
-            ]
-        )
+            doc.page_content[:1200]
+            for doc in docs
+        ])
 
+        historial_texto = "\n".join([
+            f"Usuario: {h['pregunta']}\nBeara: {h['respuesta']}"
+            for h in st.session_state.historial[-2:]
+        ])
+
+        # PROMPT MÁS SIMPLE = MÁS VELOCIDAD
         prompt = f"""
-Eres Beara, un asistente de arquitectura y trazabilidad de software.
+Eres Beara.
 
-Usa SOLO la información del contexto.
-No menciones KOA ni otro sistema que no sea Beara.
-No inventes archivos, tablas, tecnologías ni significados.
-Si algo no aparece en el contexto, di que no está definido.
+Usa SOLO el contexto.
+No inventes información.
 
-Contexto encontrado:
+Historial:
+{historial_texto}
+
+Contexto:
 {context}
 
-Pregunta actual:
+Pregunta:
 {query}
 
-Responde claro y directo.
+Responde corto, claro y profesional.
 """
-
-
-
 
         response = llm.invoke(prompt)
 
     fin = time.time()
+
     tiempo = round(fin - inicio, 2)
 
-    st.success(f"Respuesta generada en {tiempo} segundos")
+    fuentes = "\n".join([
+        f"📄 {doc.metadata.get('source', 'sin fuente')}"
+        for doc in docs
+    ])
 
-    st.markdown("### Respuesta")
-    st.write(response.content)
+    respuesta_final = f"""
+{response.content}
+
+---
+
+🔎 Fuentes:
+{fuentes}
+
+⏱️ {tiempo} segundos
+"""
 
     st.session_state.historial.append({
         "pregunta": query,
-        "respuesta": response.content
+        "respuesta": respuesta_final
     })
 
-    st.markdown("### Fuentes consultadas")
-    for doc in docs:
-        st.json(doc.metadata)
+    st.rerun()
+
+# =========================
+# LIMPIAR
+# =========================
+
+if st.button("🗑️ Limpiar conversación"):
+    st.session_state.historial = []
+    st.rerun()
 
 st.markdown('</div>', unsafe_allow_html=True)
