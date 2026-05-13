@@ -9,4 +9,4 @@ db/
 vectorstore/
 *.sqlite3
 *.db
-.DS_Store
+.DS_Stor

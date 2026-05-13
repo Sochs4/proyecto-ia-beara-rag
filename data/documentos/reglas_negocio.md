@@ -1,21 +1,36 @@
-# Reglas de negocio del sistema Beara
+# Reglas de Negocio — Sistema Bancario Digital
 
-El campo EmpleadoId es utilizado como identificador para relacionar empleados con usuarios y pagos.
+## Clientes
 
-Si el campo EmpleadoId cambia de nombre, tipo de dato o se elimina, se verían afectados los siguientes componentes:
+- Un cliente puede tener múltiples cuentas.
+- Un cliente debe poseer identificación única.
+- Un cliente puede estar activo o inactivo.
 
-- La entidad Empleado.cs
-- La entidad Usuario.cs
-- La entidad Pago.cs
-- El diccionario de datos
-- Las consultas de trazabilidad
-- La relación entre empleados, usuarios y pagos
+## Cuentas Bancarias
 
-Impacto esperado:
-- Los usuarios podrían quedar sin relación con su empleado.
-- Los pagos podrían no asociarse correctamente.
-- La trazabilidad entre Excel y código dejaría de coincidir.
-- El sistema podría devolver respuestas incompletas o incorrectas.
+- Una cuenta pertenece a un único cliente.
+- Una cuenta debe tener saldo disponible.
+- Una cuenta puede bloquearse por seguridad.
 
-Recomendación:
-Antes de cambiar EmpleadoId, se debe actualizar el diccionario de datos, revisar todas las entidades de código y volver a indexar la base vectorial.
+## Transferencias
+
+- Toda transferencia requiere cuenta origen y destino.
+- El sistema valida saldo antes de transferir.
+- Si falla la transferencia no debe descontarse saldo.
+- Las transferencias generan movimientos financieros.
+- Toda transferencia debe registrarse en auditoría.
+
+## Movimientos
+
+- Todo movimiento tiene fecha y monto.
+- Todo movimiento pertenece a una cuenta.
+
+## Auditoría
+
+- Toda operación crítica genera auditoría.
+- Debe almacenarse usuario y dirección IP.
+
+## Notificaciones
+
+- Se envían notificaciones al completar transferencias.
+- Se notifican operaciones fallidas.

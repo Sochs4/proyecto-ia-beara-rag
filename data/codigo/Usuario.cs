@@ -1,6 +1,13 @@
-public class Usuario
+namespace BancoDigital.Domain
 {
-    public int UsuarioId { get; set; }
-    public int EmpleadoId { get; set; }
-    public string Username { get; set; }
+    public class Usuario
+    {
+        public int UsuarioId { get; set; }
+
+        public string Username { get; set; }
+
+        public string PasswordHash { get; set; }
+
+        public string Rol { get; set; }
+    }
 }
